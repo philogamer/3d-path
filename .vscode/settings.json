@@ -1,5 +1,6 @@
 {
     "conventionalCommits.scopes": [
-        "draw3d"
+        "draw3d",
+        "move in game"
     ]
 }
