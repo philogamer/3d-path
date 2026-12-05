@@ -16,8 +16,7 @@ def drawgame(msto):
         a=pygame.Vector3(i)
         drawcube(a)
 
-def drawcube(position,length):
-    distance=30
+def drawcube(position):
     length=30
     pos=[]
     pos.append(pygame.Vector2(0,0))
