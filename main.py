@@ -6,19 +6,18 @@ import function as fun
 pygame.init()
 pygame.mixer.init()
 pygame.font.init()
-screen=pygame.display.set_mode((1400,700))
-transparentscreen=pygame.Surface((1400,700), pygame.SRCALPHA)
+screen=pygame.display.set_mode((1470,770))
 pygame.display.set_caption('survive test')
 clock=pygame.time.Clock()
 
 running=True
+fun.drawcube(pygame.Vector3(0,0,0))
 
 while running:
     dt=clock.tick(60)/1000
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running=False
-
 
     
     
