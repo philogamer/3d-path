@@ -79,17 +79,15 @@ class Constore:
         self.rendermap=True
 class Mapstore:
     def __init__(self):
-        self.objects=[(0,0,-2),(0,0,-1),(0,0,0),(0,1,0),(1,0,0),(0,0,1),(0,0,2)]
+        self.objects=[(0,0,-2)]#,(0,0,-1),(0,0,0),(0,1,0),(1,0,0),(0,0,1),(0,0,2)]
         self.blocks=[]
         self.player=Player()
         self.moveable=[]
-        self.block_able_x=[]
-        self.block_able_y=[]
         
         
 class Player:
     def __init__(self):
-        self.position=pygame.Vector3(0,-1,0)
+        self.position=pygame.Vector3(0,0,-3)
         self.move_cooldown=0.1
     def draw(self):
         drawcube(self.position)
@@ -97,8 +95,9 @@ class Player:
 class Path:
     def __init__(self,position):
         self.position=position
-        self.block_able_horizontal=[]
-        self.block_able_vertical=[]
-        self.block_able_side=[]
+        self.block_able_horizontal=[]#right
+        self.block_able_vertical=[]#up
+        self.block_able_side=[]#clock
+        self.is_on=pygame.Vector3(0,0,0)
     def draw(self):
         drawcubepath(self.position)

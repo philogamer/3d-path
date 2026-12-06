@@ -21,10 +21,10 @@ while running:
             running=False
         keys=pygame.key.get_pressed()
     if csto.rendermap:
-        fun.take_moveable(msto)
         for i in msto.objects+msto.moveable:
             a=pygame.Vector3(i)
             msto.blocks.append(fun.Path(a))
+        fun.take_moveable(msto)
         csto.rendermap=False
     fun.move(msto,keys,dt)
     fun.drawgame(msto)
