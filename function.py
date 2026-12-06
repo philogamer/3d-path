@@ -12,12 +12,14 @@ def write(text,font,color,position,screen):
 
 def drawgame(msto):
     screen.fill((0,0,0))
-    for i in msto.blocks:
+    for i in msto.back_blocks:
         i.draw()
     msto.player.draw()
+    for i in msto.front_blocks:
+        i.draw()
 
 def move(msto,keys,dt):
-    if msto.player.move_cooldown>=0.15:
+    if msto.player.move_cooldown>=0.1:
         msto.player.move_cooldown=0
         if keys[pygame.K_2]:
             if msto.player.position+pygame.Vector3(1,0,0) in msto.moveable:
@@ -25,7 +27,7 @@ def move(msto,keys,dt):
             else:
                 check_position(msto)
                 move_right_blocks(msto)
-                
+    re_order(msto)        
     msto.player.move_cooldown+=dt
 def check_position(msto):
     go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
@@ -46,8 +48,9 @@ def move_right_blocks(msto):
                 c=i.block_able_horizontal[pos+1]
             if c!=i.position:
                 msto.player.position=c
-            else: msto.player.move_cooldown=0.15
+            else: msto.player.move_cooldown=0.1
             i.is_on=pygame.Vector3(0,0,0)
+            
 def take_moveable(msto):
     go=[(-1,0,0),(0,-1,0),(0,0,1),(1,0,0),(0,1,0),(0,0,-1)]
     for i in msto.blocks:
@@ -64,3 +67,12 @@ def take_moveable(msto):
                 i.block_able_vertical.append(b+i.position)
             elif value.z==0:
                 i.block_able_side.append(b+i.position)
+                
+def re_order(msto):
+    msto.front_blocks=[]
+    msto.back_blocks=[]
+    for i in msto.blocks:
+        if i.position.x>msto.player.position.x or i.position.z>msto.player.position.z or i.position.y<msto.player.position.y:
+            msto.front_blocks.append(i)
+        else:
+            msto.back_blocks.append(i)
