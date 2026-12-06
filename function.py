@@ -33,6 +33,25 @@ def move_forward(msto,keys):
             msto.player.position+=pygame.Vector3(1,0,0)
         else:
             msto.player.move_cooldown=0.1
+    elif keys[pygame.K_LEFT]:
+        if msto.player.position+pygame.Vector3(-1,0,0) in msto.moveable:
+            msto.player.position+=pygame.Vector3(-1,0,0)
+        else:
+            msto.player.move_cooldown=0.1
+    elif keys[pygame.K_UP]:
+        if msto.player.position+pygame.Vector3(0,-1,0) in msto.moveable:
+            msto.player.position+=pygame.Vector3(0,-1,0)
+        elif msto.player.position+pygame.Vector3(0,0,-1) in msto.moveable:
+            msto.player.position+=pygame.Vector3(0,0,-1)
+        else:
+            msto.player.move_cooldown=0.1
+    elif keys[pygame.K_DOWN]:
+        if msto.player.position+pygame.Vector3(0,1,0) in msto.moveable:
+            msto.player.position+=pygame.Vector3(0,1,0)
+        elif msto.player.position+pygame.Vector3(0,0,1) in msto.moveable:
+            msto.player.position+=pygame.Vector3(0,0,1)
+        else:
+            msto.player.move_cooldown=0.1
     else:
         msto.player.move_cooldown=0.1
 def roll(msto,keys):
