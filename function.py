@@ -9,7 +9,14 @@ pygame.font.init()
 def write(text,font,color,position,screen):
     screen.blit(font.render(text,True,color),position)
 
-
+def re_order(msto):
+    msto.front_blocks=[]
+    msto.back_blocks=[]
+    for i in msto.blocks:
+        if i.position.x>msto.player.position.x or i.position.z>msto.player.position.z or i.position.y<msto.player.position.y:
+            msto.front_blocks.append(i)
+        else:
+            msto.back_blocks.append(i)
 def drawgame(msto):
     screen.fill((0,0,0))
     for i in msto.back_blocks:
@@ -17,6 +24,47 @@ def drawgame(msto):
     msto.player.draw()
     for i in msto.front_blocks:
         i.draw()
+
+def random_map(msto,csto):
+    if csto.rendermap:
+        msto.objects=[]
+        start=(random.randint(-8,8),random.randint(-5,5),random.randint(-4,4))
+        msto.objects.append(pygame.Vector3(start))
+        prestart=[]
+        while True:
+            go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+            while True:
+                if len(msto.objects)>50:break
+                if len(go)!=0: move=random.choice(go)
+                else: break
+                position_vector=pygame.Vector3(start)+pygame.Vector3(move)
+                if (position_vector not in msto.objects) and (position_vector).x<20 and (position_vector).x>-20 and (position_vector).y>-5 and (position_vector).y<5 and (position_vector).z<4 and (position_vector).z>-4:
+                    start=pygame.Vector3(position_vector)
+                    msto.objects.append(start)
+                    go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+                else:
+                    go.remove(move)
+            have_go_able=False
+            go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+            if len(msto.objects)<50:
+                for i in [x for x in msto.objects if x not in prestart]:
+                    a=0
+                    for j in go:
+                        if (i+pygame.Vector3(j)) not in msto.objects:
+                            a+=1
+                    if a>=3:
+                        start=pygame.Vector3(i)
+                        prestart.append(start)
+                        have_go_able=True
+                        break
+            else:
+                break
+            if not have_go_able: 
+                break
+        for i in msto.objects:
+            msto.blocks.append(Path(i))
+        take_moveable(msto)     
+        csto.rendermap=False
 
 def move(msto,keys,dt):
     if msto.player.move_cooldown>=0.1:
@@ -115,12 +163,4 @@ def take_moveable(msto):
                 i.block_able_vertical.append(b+i.position)
             if value.z==0:
                 i.block_able_side.append(b+i.position)
-                
-def re_order(msto):
-    msto.front_blocks=[]
-    msto.back_blocks=[]
-    for i in msto.blocks:
-        if i.position.x>msto.player.position.x or i.position.z>msto.player.position.z or i.position.y<msto.player.position.y:
-            msto.front_blocks.append(i)
-        else:
-            msto.back_blocks.append(i)
+
