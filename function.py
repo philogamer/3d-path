@@ -61,10 +61,36 @@ def random_map(msto,csto):
                 break
             if not have_go_able: 
                 break
+        arrange_blocks(msto)
         for i in msto.objects:
             msto.blocks.append(Path(i))
-        take_moveable(msto)     
+        take_moveable(msto)   
         csto.rendermap=False
+def arrange_blocks(msto):
+    check=msto.objects.copy()
+    large=msto.objects.copy()
+    for i in large:
+        for j in check:
+            if i.z>j.z:
+                a=msto.objects.index(i)
+                b=msto.objects.index(j)
+                if a<b:
+                    msto.objects[a],msto.objects[b]=msto.objects[b],msto.objects[a]
+    for i in large:
+        for j in check:
+            if i.y<j.y and i.z==j.z:
+                a=msto.objects.index(i)
+                b=msto.objects.index(j)
+                if a<b:
+                    msto.objects[a],msto.objects[b]=msto.objects[b],msto.objects[a]
+    for i in large:
+        for j in check:
+            if i.x>j.x and i.z==j.z and i.y==j.y:
+                a=msto.objects.index(i)
+                b=msto.objects.index(j)
+                if a<b:
+                    msto.objects[a],msto.objects[b]=msto.objects[b],msto.objects[a]
+          
 
 def move(msto,keys,dt):
     if msto.player.move_cooldown>=0.1:
