@@ -39,9 +39,22 @@ def random_map(msto,csto):
                 else: break
                 position_vector=pygame.Vector3(start)+pygame.Vector3(move)
                 if (position_vector not in msto.objects) and (position_vector).x<20 and (position_vector).x>-20 and (position_vector).y>-5 and (position_vector).y<5 and (position_vector).z<4 and (position_vector).z>-4:
-                    start=pygame.Vector3(position_vector)
-                    msto.objects.append(start)
-                    go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+                    loot=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+                    pre_check=[]
+                    for i in loot:
+                        for j in loot:
+                            pre_check.append(tuple(pygame.Vector3(i)+pygame.Vector3(j)))
+                    check=set(pre_check)
+                    a=0
+                    for i in check:
+                        if position_vector+pygame.Vector3(i) in msto.objects:
+                            a+=1
+                    if a>2:
+                        go.remove(move)
+                    else:
+                        start=pygame.Vector3(position_vector)
+                        msto.objects.append(start)
+                        go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
                 else:
                     go.remove(move)
             have_go_able=False
