@@ -34,7 +34,7 @@ def drawcube(position):
     mid=pygame.Vector2(720,330)
     locate=pygame.Vector2(0,0)
     locate.x=position.x*length+position.z*length*z_x
-    locate.y=position.y*length+position.z*length*z_y
+    locate.y=-position.y*length+position.z*length*z_y
     for i in pos:
         i+=locate+mid
     pygame.draw.polygon(screen,color,(pos[0],pos[1],pos[3],pos[2]),5)
@@ -66,7 +66,7 @@ def drawcubepath(position):
     mid=pygame.Vector2(720,330)
     locate=pygame.Vector2(0,0)
     locate.x=position.x*length+position.z*length*z_x
-    locate.y=position.y*length+position.z*length*z_y
+    locate.y=-position.y*length+position.z*length*z_y
     for i in pos:
         i+=locate+mid
     pygame.draw.polygon(screen,(80,80,80),(pos[0],pos[1],pos[3],pos[2]))

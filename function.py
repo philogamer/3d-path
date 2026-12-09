@@ -12,11 +12,16 @@ def write(text,font,color,position,screen):
 def re_order(msto):
     msto.front_blocks=[]
     msto.back_blocks=[]
+    a=-1
     for i in msto.blocks:
-        if i.position.x>msto.player.position.x or i.position.z>msto.player.position.z or i.position.y<msto.player.position.y:
-            msto.front_blocks.append(i)
-        else:
-            msto.back_blocks.append(i)
+        if i.position.x>msto.player.position.x or i.position.z>msto.player.position.z or i.position.y>msto.player.position.y:
+            a=msto.blocks.index(i)
+            break
+    if a!=-1:
+        msto.back_blocks=msto.blocks[:a]
+        msto.front_blocks=msto.blocks[a:]
+    else:
+        msto.back_blocks=msto.blocks.copy()
 def drawgame(msto):
     screen.fill((0,0,0))
     for i in msto.back_blocks:
@@ -39,7 +44,7 @@ def random_map(msto,csto):
                 else: break
                 position_vector=pygame.Vector3(start)+pygame.Vector3(move)
                 if (position_vector not in msto.objects) and (position_vector).x<20 and (position_vector).x>-20 and (position_vector).y>-5 and (position_vector).y<5 and (position_vector).z<4 and (position_vector).z>-4:
-                    loot=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+                    loot=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1),(0,0,0)]
                     pre_check=[]
                     for i in loot:
                         for j in loot:
@@ -82,33 +87,38 @@ def random_map(msto,csto):
 def arrange_blocks(msto):
     check=msto.objects.copy()
     large=msto.objects.copy()
+    print(len(msto.objects))
     msto.objects=[]
     min_z=100
     max_z=-100
     for i in large:
         if i.z<min_z: min_z=i.z
-        elif i.z>max_z: max_z=i.z
-    if max_z!=min_z:
-        for i in range(int(min_z),int(max_z+1)):
-            for j in large:
-                if int(j.z)==i:
-                    msto.objects.append(j)
-    for i in large:
-        for j in check:
-            if i.y<j.y and i.z==j.z:
-                a=msto.objects.index(i)
-                b=msto.objects.index(j)
-                if a<b:
-                    msto.objects[a],msto.objects[b]=msto.objects[b],msto.objects[a]
-    for i in large:
-        for j in check:
-            if i.x>j.x and i.z==j.z and i.y==j.y:
-                a=msto.objects.index(i)
-                b=msto.objects.index(j)
-                if a<b:
-                    msto.objects[a],msto.objects[b]=msto.objects[b],msto.objects[a]
-          
-
+        if i.z>max_z: max_z=i.z
+    for j in range(int(min_z),int(max_z+1)):
+        a=[x for x in check if x.z==j]
+        #print(a)
+        #print(j)
+        min_y=100
+        max_y=-100
+        for i in a:
+            if i.y<min_y: min_y=i.y
+            if i.y>max_y: max_y=i.y
+        if a:
+            for k in range(int(min_y),int(max_y+1)):
+                b=[x for x in a if x.y==k]
+                min_x=100
+                max_x=-100
+                for i in b:
+                    if i.x<min_x: min_x=i.x
+                    if i.x>max_x: max_x=i.x
+                #print(b)
+                #print(k)
+                if b:
+                    for l in range(int(min_x),int(max_x+1)):
+                        for j in b:
+                            if int(j.x)==l:
+                                msto.objects.append(j)
+    print(len(msto.objects))
 def move(msto,keys,dt):
     if msto.player.move_cooldown>=0.1:
         msto.player.move_cooldown=0
