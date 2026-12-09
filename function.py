@@ -133,16 +133,22 @@ def move_forward(msto,keys):
         else:
             msto.player.move_cooldown=0.1
     elif keys[pygame.K_UP]:
-        if msto.player.position+pygame.Vector3(0,-1,0) in msto.moveable:
-            msto.player.position+=pygame.Vector3(0,-1,0)
-        elif msto.player.position+pygame.Vector3(0,0,-1) in msto.moveable:
-            msto.player.position+=pygame.Vector3(0,0,-1)
+        if msto.player.position+pygame.Vector3(0,1,0) in msto.moveable:
+            msto.player.position+=pygame.Vector3(0,1,0)
         else:
             msto.player.move_cooldown=0.1
     elif keys[pygame.K_DOWN]:
-        if msto.player.position+pygame.Vector3(0,1,0) in msto.moveable:
-            msto.player.position+=pygame.Vector3(0,1,0)
-        elif msto.player.position+pygame.Vector3(0,0,1) in msto.moveable:
+        if msto.player.position+pygame.Vector3(0,-1,0) in msto.moveable:
+            msto.player.position+=pygame.Vector3(0,-1,0)
+        else:
+            msto.player.move_cooldown=0.1
+    elif keys[pygame.K_w]:
+        if msto.player.position+pygame.Vector3(0,0,-1) in msto.moveable:
+            msto.player.position+=pygame.Vector3(0,0,-1)
+        else:
+            msto.player.move_cooldown=0.1
+    elif keys[pygame.K_s]:
+        if msto.player.position+pygame.Vector3(0,0,1) in msto.moveable:
             msto.player.position+=pygame.Vector3(0,0,1)
         else:
             msto.player.move_cooldown=0.1
@@ -194,6 +200,7 @@ def check_position(msto):
                 i.is_on=pygame.Vector3(j)
             
 def take_moveable(msto):
+    msto.moveable=[]
     go=[(-1,0,0),(0,-1,0),(0,0,1),(1,0,0),(0,1,0),(0,0,-1)]
     for i in msto.blocks:
         for j in go:
