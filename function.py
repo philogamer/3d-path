@@ -82,13 +82,17 @@ def random_map(msto,csto):
 def arrange_blocks(msto):
     check=msto.objects.copy()
     large=msto.objects.copy()
+    msto.objects=[]
+    min_z=100
+    max_z=-100
     for i in large:
-        for j in check:
-            if i.z>j.z:
-                a=msto.objects.index(i)
-                b=msto.objects.index(j)
-                if a<b:
-                    msto.objects[a],msto.objects[b]=msto.objects[b],msto.objects[a]
+        if i.z<min_z: min_z=i.z
+        elif i.z>max_z: max_z=i.z
+    if max_z!=min_z:
+        for i in range(int(min_z),int(max_z+1)):
+            for j in large:
+                if int(j.z)==i:
+                    msto.objects.append(j)
     for i in large:
         for j in check:
             if i.y<j.y and i.z==j.z:

@@ -72,6 +72,9 @@ def drawcubepath(position):
     pygame.draw.polygon(screen,(80,80,80),(pos[0],pos[1],pos[3],pos[2]))
     pygame.draw.polygon(screen,(70,70,70),(pos[0],pos[1],pos[5],pos[4]))
     pygame.draw.polygon(screen,(60,60,60),(pos[1],pos[3],pos[6],pos[5]))
+    pygame.draw.polygon(screen,(0,0,250),(pos[0],pos[1],pos[3],pos[2]),1)
+    pygame.draw.polygon(screen,(0,0,250),(pos[0],pos[1],pos[5],pos[4]),1)
+    pygame.draw.polygon(screen,(0,0,250),(pos[1],pos[3],pos[6],pos[5]),1)
 
 
 class Constore:
