@@ -14,7 +14,7 @@ def re_order(msto):
     msto.back_blocks=[]
     a=-1
     for i in msto.blocks:
-        if i.position.x>msto.player.position.x or i.position.z>msto.player.position.z or i.position.y>msto.player.position.y:
+        if (i.position.z,i.position.y,i.position.x)>(msto.player.position.z,msto.player.position.y,msto.player.position.x):
             a=msto.blocks.index(i)
             break
     if a!=-1:
@@ -32,7 +32,6 @@ def drawgame(msto):
 
 def random_map(msto,csto):
     if csto.rendermap:
-        msto.objects=[]
         start=(random.randint(-8,8),random.randint(-5,5),random.randint(-4,4))
         msto.objects.append(pygame.Vector3(start))
         prestart=[]
@@ -87,7 +86,6 @@ def random_map(msto,csto):
 def arrange_blocks(msto):
     check=msto.objects.copy()
     large=msto.objects.copy()
-    print(len(msto.objects))
     msto.objects=[]
     min_z=100
     max_z=-100
@@ -96,8 +94,6 @@ def arrange_blocks(msto):
         if i.z>max_z: max_z=i.z
     for j in range(int(min_z),int(max_z+1)):
         a=[x for x in check if x.z==j]
-        #print(a)
-        #print(j)
         min_y=100
         max_y=-100
         for i in a:
@@ -111,14 +107,11 @@ def arrange_blocks(msto):
                 for i in b:
                     if i.x<min_x: min_x=i.x
                     if i.x>max_x: max_x=i.x
-                #print(b)
-                #print(k)
                 if b:
                     for l in range(int(min_x),int(max_x+1)):
                         for j in b:
                             if int(j.x)==l:
                                 msto.objects.append(j)
-    print(len(msto.objects))
 def move(msto,keys,dt):
     if msto.player.move_cooldown>=0.1:
         msto.player.move_cooldown=0
