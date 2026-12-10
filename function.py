@@ -38,7 +38,7 @@ def random_map(msto,csto):
         while True:
             go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
             while True:
-                if len(msto.objects)>50:break
+                if len(msto.objects)>100:break
                 if len(go)!=0: move=random.choice(go)
                 else: break
                 position_vector=pygame.Vector3(start)+pygame.Vector3(move)
@@ -63,7 +63,7 @@ def random_map(msto,csto):
                     go.remove(move)
             have_go_able=False
             go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
-            if len(msto.objects)<50:
+            if len(msto.objects)<100:
                 for i in [x for x in msto.objects if x not in prestart]:
                     a=0
                     for j in go:
@@ -83,6 +83,7 @@ def random_map(msto,csto):
             msto.blocks.append(Path(i))
         take_moveable(msto)   
         csto.rendermap=False
+        #msto.player.position=random.choice(msto.objects)
 def arrange_blocks(msto):
     check=msto.objects.copy()
     large=msto.objects.copy()
@@ -113,12 +114,20 @@ def arrange_blocks(msto):
                             if int(j.x)==l:
                                 msto.objects.append(j)
 def move(msto,keys,dt):
+    if keys[pygame.K_1]:
+        msto.move_style=1
+    if keys[pygame.K_2]:
+        msto.move_style=2
+    if keys[pygame.K_3]:
+        msto.move_style=3
     if msto.player.move_cooldown>=0.1:
         msto.player.move_cooldown=0
-        move_forward(msto,keys)
-    if msto.player.move_cooldown>=0.1:
-        msto.player.move_cooldown=0
-        roll(msto,keys)
+        if msto.move_style==1:
+            move_forward(msto,keys)
+        elif msto.move_style==2:
+            move_and_roll(msto,keys)
+        elif msto.move_style==3:
+            roll(msto,keys)
     re_order(msto)        
     msto.player.move_cooldown+=dt
 def move_forward(msto,keys):
@@ -142,31 +151,34 @@ def move_forward(msto,keys):
             msto.player.position+=pygame.Vector3(0,-1,0)
         else:
             msto.player.move_cooldown=0.1
-    elif keys[pygame.K_w]:
+    else:
+        msto.player.move_cooldown=0.1
+def move_and_roll(msto,keys):
+    if keys[pygame.K_UP]:
         if msto.player.position+pygame.Vector3(0,0,-1) in msto.moveable:
             msto.player.position+=pygame.Vector3(0,0,-1)
         else:
             msto.player.move_cooldown=0.1
-    elif keys[pygame.K_s]:
+    elif keys[pygame.K_DOWN]:
         if msto.player.position+pygame.Vector3(0,0,1) in msto.moveable:
             msto.player.position+=pygame.Vector3(0,0,1)
         else:
             msto.player.move_cooldown=0.1
+    elif keys[pygame.K_LEFT]:
+        move_round_blocks(msto,'side',1)
+    elif keys[pygame.K_RIGHT]:
+        move_round_blocks(msto,'side',-1)
     else:
         msto.player.move_cooldown=0.1
 def roll(msto,keys):
-    if keys[pygame.K_2]:
+    if keys[pygame.K_RIGHT]:
         move_round_blocks(msto,'horizontal',1)
-    elif keys[pygame.K_1]:
+    elif keys[pygame.K_LEFT]:
         move_round_blocks(msto,'horizontal',-1)
-    elif keys[pygame.K_3]:
+    elif keys[pygame.K_UP]:
         move_round_blocks(msto,'vertical',1)
-    elif keys[pygame.K_4]:
+    elif keys[pygame.K_DOWN]:
         move_round_blocks(msto,'vertical',-1)
-    elif keys[pygame.K_5]:
-        move_round_blocks(msto,'side',1)
-    elif keys[pygame.K_6]:
-        move_round_blocks(msto,'side',-1)
     else: msto.player.move_cooldown=0.1              
 def move_round_blocks(msto,axis,direction):
     check_position(msto)
@@ -177,16 +189,18 @@ def move_round_blocks(msto,axis,direction):
         if (i.is_on.y==0 and axis=='horizontal') or (i.is_on.x==0 and axis=='vertical') or (i.is_on.z==0 and axis=='side'):
             if i.is_on!=pygame.Vector3(0,0,0):
                 a=i.position-i.is_on
-                pos=pos_list.index(a)
-                if pos==len(pos_list)-1 and direction==1:
-                    c=pos_list[0]
-                elif pos==0 and direction==-1:
-                    c=pos_list[len(pos_list)-1]
-                else:
-                    c=pos_list[pos+direction]
-                if c!=i.position:
-                    msto.player.position=c
-                    break
+                if a in pos_list:
+                    pos=pos_list.index(a)
+                    if pos==len(pos_list)-1 and direction==1:
+                        c=pos_list[0]
+                    elif pos==0 and direction==-1:
+                        c=pos_list[len(pos_list)-1]
+                    else:
+                        c=pos_list[pos+direction]
+                    if c!=i.position:
+                        msto.player.position=c
+                        break
+                    else: msto.player.move_cooldown=0.1
                 else: msto.player.move_cooldown=0.1
     for i in msto.blocks:
         i.is_on=pygame.Vector3(0,0,0)

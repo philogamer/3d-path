@@ -2,6 +2,7 @@
     "conventionalCommits.scopes": [
         "draw3d",
         "move in game",
-        "random map"
+        "random map",
+        "control"
     ]
 }

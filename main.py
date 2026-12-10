@@ -7,7 +7,7 @@ pygame.init()
 pygame.mixer.init()
 pygame.font.init()
 screen=pygame.display.set_mode((1470,690))
-pygame.display.set_caption('survive test')
+pygame.display.set_caption('3d path')
 clock=pygame.time.Clock()
 
 running=True
@@ -20,6 +20,9 @@ while running:
         if event.type == pygame.QUIT:
             running=False
         keys=pygame.key.get_pressed()
+        if keys[pygame.K_0]:
+            msto=fun.Mapstore()
+            csto.rendermap=True
     fun.random_map(msto,csto)
     fun.move(msto,keys,dt)
     fun.drawgame(msto)
