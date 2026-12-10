@@ -3,6 +3,7 @@
         "draw3d",
         "move in game",
         "random map",
-        "control"
+        "control",
+        "move effect"
     ]
 }

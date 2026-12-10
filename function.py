@@ -113,6 +113,24 @@ def arrange_blocks(msto):
                         for j in b:
                             if int(j.x)==l:
                                 msto.objects.append(j)
+                                
+def take_moveable(msto):
+    msto.moveable=[]
+    go=[(-1,0,0),(0,-1,0),(0,0,1),(1,0,0),(0,1,0),(0,0,-1)]
+    for i in msto.blocks:
+        for j in go:
+            value=pygame.Vector3(j)
+            b=pygame.Vector3(0,0,0)
+            a=i.position+value
+            if a not in msto.objects:
+                msto.moveable.append(a)
+                b+=value
+            if value.y==0:
+                i.block_able_horizontal.append(b+i.position)
+            if value.x==0:
+                i.block_able_vertical.append(b+i.position)
+            if value.z==0:
+                i.block_able_side.append(b+i.position)
 def move(msto,keys,dt):
     if keys[pygame.K_1]:
         msto.move_style=1
@@ -203,8 +221,7 @@ def move_round_blocks(msto,axis,direction):
                     else: msto.player.move_cooldown=0.1
                 else: msto.player.move_cooldown=0.1
     for i in msto.blocks:
-        i.is_on=pygame.Vector3(0,0,0)
-            
+        i.is_on=pygame.Vector3(0,0,0)       
 def check_position(msto):
     go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
     for j in go:
@@ -212,22 +229,43 @@ def check_position(msto):
         for i in msto.blocks:
             if a==i.position:
                 i.is_on=pygame.Vector3(j)
-            
-def take_moveable(msto):
-    msto.moveable=[]
-    go=[(-1,0,0),(0,-1,0),(0,0,1),(1,0,0),(0,1,0),(0,0,-1)]
-    for i in msto.blocks:
-        for j in go:
-            value=pygame.Vector3(j)
-            b=pygame.Vector3(0,0,0)
-            a=i.position+value
-            if a not in msto.objects:
-                msto.moveable.append(a)
-                b+=value
-            if value.y==0:
-                i.block_able_horizontal.append(b+i.position)
-            if value.x==0:
-                i.block_able_vertical.append(b+i.position)
-            if value.z==0:
-                i.block_able_side.append(b+i.position)
+
+def check_axis_roll(msto,old_position,position):
+    same=[]
+    old_pos_list=cube_position(old_position)
+    pos_list=cube_position(position)
+    if old_pos_list!=pos_list:
+        same=list(set(old_pos_list).intersection(pos_list))
+    return same
+def cube_position(position):
+    k=0.5
+    angle=45
+    length=30
+    z_x=-k * math.cos(math.radians(angle))
+    z_y=k * math.sin(math.radians(angle))
+    d=pygame.Vector2(z_x*length,z_y*length)
+    
+    pos=[]
+    pos.append(pygame.Vector2(0,0))
+    pos.append(pygame.Vector2(length,0))
+    pos.append(pygame.Vector2(0,length))
+    pos.append(pygame.Vector2(length,length))
+    pos.append(pygame.Vector2(pos[0]-d))
+    pos.append(pygame.Vector2(pos[1]-d))
+    pos.append(pygame.Vector2(pos[2]-d))
+    pos.append(pygame.Vector2(pos[3]-d))
+    
+    #  4--5
+    # 0--1|
+    # |6-|7
+    # 2--3
+    mid=pygame.Vector2(720,330)
+    locate=pygame.Vector2(0,0)
+    locate.x=position.x*length+position.z*length*z_x
+    locate.y=-position.y*length+position.z*length*z_y
+    for i in pos:
+        i+=locate+mid
+    return pos
+
+
 
