@@ -32,13 +32,13 @@ def drawgame(msto):
 
 def random_map(msto,csto):
     if csto.rendermap:
-        start=(random.randint(-8,8),random.randint(-5,5),random.randint(-4,4))
+        start=(random.randint(-8,8),random.randint(-4,4),random.randint(-3,3))
         msto.objects.append(pygame.Vector3(start))
         prestart=[]
         while True:
             go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
             while True:
-                if len(msto.objects)>100:break
+                if len(msto.objects)>150:break
                 if len(go)!=0: move=random.choice(go)
                 else: break
                 position_vector=pygame.Vector3(start)+pygame.Vector3(move)
@@ -63,7 +63,7 @@ def random_map(msto,csto):
                     go.remove(move)
             have_go_able=False
             go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
-            if len(msto.objects)<100:
+            if len(msto.objects)<150:
                 for i in [x for x in msto.objects if x not in prestart]:
                     a=0
                     for j in go:
@@ -83,7 +83,12 @@ def random_map(msto,csto):
             msto.blocks.append(Path(i))
         take_moveable(msto)   
         csto.rendermap=False
-        #msto.player.position=random.choice(msto.objects)
+        go=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+        for i in go:
+            a=msto.objects[0]+pygame.Vector3(i)
+            if a not in msto.objects:
+                break
+        msto.player.position=a
 def arrange_blocks(msto):
     check=msto.objects.copy()
     large=msto.objects.copy()
